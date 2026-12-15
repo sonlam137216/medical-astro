@@ -121,6 +121,11 @@ export async function getSiteVerificationMeta(): Promise<{ name: string; content
   return verificationMeta((await loadSnapshot())?.site?.verification);
 }
 
+/** GA4 is configured independently from Google Ads in Site details. */
+export async function getGa4MeasurementId(): Promise<string | undefined> {
+  return (await loadSnapshot())?.site?.ga4MeasurementId;
+}
+
 export async function getGoogleAdsConfig(): Promise<GoogleAdsConfig | undefined> {
   return (await loadSnapshot())?.site?.googleAds;
 }

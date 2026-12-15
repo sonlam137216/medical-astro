@@ -1,3 +1,4 @@
+import { isGa4MeasurementId } from './google-analytics.ts';
 import type { AdminDb } from './admin-auth';
 import { readColor } from './image-color.ts';
 import { toFocus } from './image-slots.ts';
@@ -112,6 +113,8 @@ export interface SnapshotSite {
   verification?: SiteVerification;
   /** Optional Google Ads account and action labels; absent means disabled. */
   googleAds?: GoogleAdsConfig;
+  /** GA4 web-stream Measurement ID; absent means disabled. */
+  ga4MeasurementId?: string;
   /** The Zalo link of the floating contact buttons; absent when none is set. */
   zaloUrl?: string;
   /** Only present (false) when the floating contact buttons are switched off, so older hashes stay the same. */
@@ -386,6 +389,8 @@ export async function buildSnapshot(db: AdminDb): Promise<Snapshot> {
       if (token && VERIFICATION_TOKEN_RE.test(token)) verification[engine.key] = token;
     }
     if (Object.keys(verification).length > 0) snapshot.site.verification = verification;
+    if (isGa4MeasurementId(site.ga4_measurement_id))
+      snapshot.site.ga4MeasurementId = site.ga4_measurement_id;
     const googleAds = googleAdsFromRow(site);
     if (googleAds) snapshot.site.googleAds = googleAds;
     if (site.zalo_url && /^https?:\/\//i.test(site.zalo_url)) snapshot.site.zaloUrl = site.zalo_url;
@@ -1114,6 +1119,12 @@ export function isSnapshot(value: unknown): value is Snapshot {
   )
     return false;
   if (value.site !== undefined && !(isObject(value.site) && typeof value.site.name === 'string'))
+    return false;
+  if (
+    isObject(value.site) &&
+    value.site.ga4MeasurementId !== undefined &&
+    !isGa4MeasurementId(value.site.ga4MeasurementId)
+  )
     return false;
   const video = isObject(value.site) ? value.site.video : undefined;
   if (video !== undefined && video !== null && !(isObject(video) && typeof video.key === 'string'))

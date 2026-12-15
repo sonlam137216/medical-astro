@@ -1,10 +1,10 @@
 ---
-import { getGoogleAdsConfig } from '../lib/site-content';
+import { getGoogleAdsConfig, getGa4MeasurementId } from '../lib/site-content';
 import { SITE_INDEXABLE } from '../lib/seo';
 
 const config = SITE_INDEXABLE && Astro.site ? await getGoogleAdsConfig() : undefined;
 // GA4 works independently of the optional Google Ads account configured in the CMS.
-const analyticsId = SITE_INDEXABLE && Astro.site ? 'G-SPEN3SLJ27' : undefined;
+const analyticsId = SITE_INDEXABLE && Astro.site ? await getGa4MeasurementId() : undefined;
 const consentDescription = analyticsId
   ? `May we use Google Analytics cookies to understand website visits${config ? ' and Google Ads cookies to measure which ads lead to enquiries' : ''}?`
   : 'May we use Google Ads cookies to measure which ads lead to enquiries?';

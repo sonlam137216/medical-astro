@@ -1,3 +1,4 @@
+import { isGa4MeasurementId } from '../lib/google-analytics';
 import {
   googleAdsContactAction,
   googleAdsPageLocation,
@@ -97,9 +98,7 @@ export function trackGoogleAdsConversion(
 export function initGoogleAds(): void {
   const root = document.querySelector<HTMLElement>('[data-google-ads]');
   if (!root || root.dataset.origin !== location.origin) return;
-  analyticsId = /^G-[A-Z0-9]+$/.test(root.dataset.analyticsId ?? '')
-    ? root.dataset.analyticsId
-    : undefined;
+  analyticsId = isGa4MeasurementId(root.dataset.analyticsId) ? root.dataset.analyticsId : undefined;
   try {
     if (root.dataset.config) {
       const parsed: unknown = JSON.parse(root.dataset.config);

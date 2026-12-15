@@ -41,3 +41,11 @@ Deployed to `melatecdentalclinic.com` (Worker `melatec-website-staging`, version
 Verified the new fields in the authenticated live admin. An invalid ID (`AW-invalid`) is refused without saving it. Public Home, Dental Packages, an implant service page and the health endpoint return HTTP 200. Live API checks confirmed invalid forms return 422, cross-origin requests return 403, and honeypots return success without a conversion receipt or stored consultation. Email notifications were already enabled, so these tests deliberately did not insert a real lead or enqueue a test notification. The production build passed SEO/link checks and all seven mocked Google Ads browser scenarios.
 
 Actual Google tag delivery, Tag Assistant verification and campaign attribution remain untested until the account ID and conversion labels are available. No advertising campaign was started or budget spent.
+
+### GA4 configuration in the admin
+
+Apply `0030_ga4.sql` before deploying the updated admin (live target: `npm run db:migrate:staging`). It moves the previously hard-coded `G-SPEN3SLJ27` property into existing Site details. New installations start with GA4 disabled.
+
+In **Admin → Site details → Google Analytics 4 (GA4)**, enter the web stream's **Measurement ID** (`G-…`), then **Save → Publish**. Find it in Google Analytics → Admin → Data streams → select the website ([Google's guide](https://support.google.com/analytics/answer/12270356?hl=en)). Leave the field empty and publish to disable GA4. Only an ID is accepted, never a script. GA4 works without a Google Ads conversion ID and shares the existing consent flow and Google tag loader.
+
+GA4 is read from the published snapshot at build time. Publish after migrating before rebuilding the public site to retain the existing property; snapshots created before this change contain no GA4 configuration and render with GA4 disabled. Saving a draft alone does not change live tracking. Measurement remains disabled for non-indexable builds and until the visitor accepts website measurement.

@@ -1142,6 +1142,15 @@ export const SITE_FIELDS: Field[] = [
   },
   {
     type: 'text',
+    name: 'ga4_measurement_id',
+    group: 'Google Analytics 4 (GA4)',
+    label: 'GA4 Measurement ID',
+    max: 22,
+    placeholder: 'G-SPEN3SLJ27',
+    help: 'From Google Analytics → Admin → Data streams → select your website → Measurement ID. Enter only the G-… ID. Leave empty to disable GA4. Save and Publish to apply. Runs on the live public site after visitors accept website measurement; works independently of Google Ads.',
+  },
+  {
+    type: 'text',
     name: 'google_ads_id',
     group: 'Google Ads measurement',
     label: 'Google Ads conversion ID',

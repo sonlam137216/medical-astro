@@ -3,6 +3,7 @@ import { isSameOrigin } from '../admin-auth';
 import { readBodyLimited } from '../consultation';
 import { parseVideoUrl } from '../video-embed';
 import { normalizeVerificationFields } from '../site-verification';
+import { normalizeGa4Fields } from '../google-analytics';
 import { normalizeGoogleAdsFields } from '../google-ads';
 import { SITE_FIELDS, SOCIAL_PLATFORMS } from './entities';
 import { validateRefs } from './admin';
@@ -64,6 +65,9 @@ export async function processSitePost(request: Request, db: AdminDb): Promise<Si
   const verificationErrors = normalizeVerificationFields(parsed.value);
   if (Object.keys(verificationErrors).length > 0)
     return { status: 422, values, errors: verificationErrors };
+
+  const ga4Errors = normalizeGa4Fields(parsed.value);
+  if (Object.keys(ga4Errors).length > 0) return { status: 422, values, errors: ga4Errors };
 
   const adsErrors = normalizeGoogleAdsFields(parsed.value);
   if (Object.keys(adsErrors).length > 0) return { status: 422, values, errors: adsErrors };

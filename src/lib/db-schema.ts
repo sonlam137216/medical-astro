@@ -786,6 +786,7 @@ export interface Tables {
       bing_site_verification: string | null;
       default_og_image_id: string | null;
       google_site_verification: string | null;
+      ga4_measurement_id: string | null;
       google_ads_id: string | null;
       google_ads_consultation_label: string | null;
       google_ads_phone_label: string | null;
@@ -814,6 +815,7 @@ export interface Tables {
       bing_site_verification?: string | null;
       default_og_image_id?: string | null;
       google_site_verification?: string | null;
+      ga4_measurement_id?: string | null;
       google_ads_id?: string | null;
       google_ads_consultation_label?: string | null;
       google_ads_phone_label?: string | null;
